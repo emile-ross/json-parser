@@ -60,6 +60,8 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 	uint64_t raw_i = 0;	/* iterator for the raw string (input with backslashes) */
 	uint64_t ret_i = 0;	/* iterator for the returned string */
 
+	uint64_t escape_characters = 0;
+
 	char *ret_str = NULL;
 
 	if (!str)
@@ -83,12 +85,36 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 				return ret_str;
 		}
 
-		if (str[raw_i] == '\\')
+		if (escape_characters % 2 != 0)
 		{
-			ret_i++;
-			continue;
+			if (str[raw_i] == '\\')
+			{
+				escape_characters++;
+				ret_i++;
+				continue;
+			}
+			else if (str[raw_i] == '\"')
+			{
+				escape_characters++;
+			}
+			else if (str[raw_i] == '\'')
+			{
+				escape_characters++;
+			}
+			else
+			{
+				printf("Unknown escape sequence\n");
+			}
 		}
 	}
+
+	if (escape_characters % 2 != 0)
+	{
+		fprintf(stderr, "broken string ending with an escape character but no sequence\n");
+		sfree(node);
+		exit(EXIT_FAILURE);
+	}
+
 	if (!ret_str)
 		return str;
 	else
