@@ -8,7 +8,6 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 	 * it is used in order to store the current parsing mode (or the type of value expected */
 	json_state state = EXPECT_KEY;
 
-	FILE *fp = fopen(file_path, "r");
 	char *line = NULL;	/* used for storing the line buffer in the file */
 
 	size_t total_allocations = 0;
@@ -41,13 +40,23 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 					   if we're looking for "name" and we found it,
 					   key_failure is set to false */
 	Bool fail = True;	/* used for error checking in Bool parsing */
-
+	FILE *fp = NULL;
 
 
 	/* END of declaration section (C89) */
 
 
-	file_check(fp, file_path);	/* checks for fp being NULL */
+	/* prevent useless file parsing */
+	if (file_path == NULL || (num_entries > 0 && json_entry == NULL))
+	{
+		fprintf(stderr, "Invalid arguments to json_parse()\n");
+		exit(EXIT_FAILURE);
+	}
+
+	/* open file and then check if it exists */
+	fp = fopen(file_path, "r");
+	file_check(fp, file_path);
+
 
 	/* This section turns a multi-line file into one line.
 	 */
