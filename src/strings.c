@@ -33,3 +33,24 @@ char *str_content_alloc(struct memory_layout_node *node, char *line, size_t *sta
 
 	return str;
 }
+
+char *escape_backslashes(struct memory_layout_node *node, char *str)
+{
+	/* NOTE: add length via integer pointer parameter ? maybe */
+
+	size_t raw_length = strlen(str);
+	uint64_t raw_i = 0;	/* iterator for the raw string (input with backslashes) */
+	uint64_t ret_i = 0;	/* iterator for the returned string */
+	for (;i < raw_length; i++)
+	{
+		/* useless ? */
+		if (str[raw_i] == '\0')
+			return ret_str;
+
+		if (str[raw_i] == '\\')
+		{
+			ret_i++;
+			continue;
+		}
+	}
+}
