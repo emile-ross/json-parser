@@ -5,7 +5,13 @@ void floating_point_parsing(const char *line, size_t *starting_index, double *va
 	const char *p = NULL;
 	char *endptr = NULL;
 
-	if (line == NULL || starting_index == NULL || value == NULL)
+	if (!line)
+	{
+		fprintf(stderr, "floating_point_parsing(): line is NULL\n");
+		exit(EXIT_FAILURE);
+	}
+
+	if (starting_index == NULL || value == NULL)
 	{
 		return;
 	}

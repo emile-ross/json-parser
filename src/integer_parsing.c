@@ -52,6 +52,12 @@ uint8_t parse_integer(const char *str, int64_t *result)
 		}
 	}
 
+	if (!result)
+	{
+		fprintf(stderr, "parse_integer(): cannot write to result to NULL pointer. \nIf this is intentional, consider using strlen()..\n");
+		exit(EXIT_FAILURE);
+	}
+
 	*result = (int64_t)value;
 	return digit_size;	/* in characters (base 10 only) */
 }

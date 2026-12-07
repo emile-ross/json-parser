@@ -8,6 +8,13 @@ char *str_content_alloc(struct memory_layout_node *node, char *line, size_t *sta
 	size_t str_size = 0;
 	size_t backslash_count = 0;
 
+	if (starting_index == NULL)
+	{
+		fprintf(stderr, "str_content_alloc() received a NULL pointer as the starting index\n");
+		sfree(node);
+		exit(EXIT_FAILURE);
+	}
+
 	while (line[j] != '\0')
 	{
 		if (line[j] == '"')
@@ -17,13 +24,9 @@ char *str_content_alloc(struct memory_layout_node *node, char *line, size_t *sta
 		}
 
 		if (line[j] == '\\')
-		{
 			backslash_count++;
-		}
 		else
-		{
 			backslash_count = 0;
-		}
 
 		j++;
 	}
