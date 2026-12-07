@@ -70,6 +70,7 @@ void *smalloc(struct memory_layout_node *node, size_t size)
 		{
 			fprintf(stderr, "malloc() failed inside smalloc() function\n"
 					"(failed to allocate memory for memory handling)\n");
+			free(ptr);
 			sfree(node);
 			exit(EXIT_FAILURE);
 		}
@@ -149,6 +150,10 @@ void sfree(struct memory_layout_node *node)
 struct memory_layout_node *get_last_node(struct memory_layout_node *node)
 {
 	struct memory_layout_node *cur = node;
+
+	/* prevent NULL dereference */
+	if (cur == NULL)
+		return NULL;
 
 	while (cur->next_node != NULL)
 	{
