@@ -10,5 +10,7 @@
 #define INT32MIN (-2147483647)
 #define UINT32MAX (4294967295U)
 
+/* (In bytes) must be above zero */
 #define LINE_LEN 4096
+/* (In bytes) must be above zero */
 #define STARTING_ALLOCATION 512

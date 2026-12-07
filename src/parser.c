@@ -12,6 +12,8 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 	char *line = NULL;	/* used for storing the line buffer in the file */
 
 	size_t total_allocations = 0;
+
+	/* needs to be ABOVE zero at all times */
 	size_t buffer_increment = STARTING_ALLOCATION;
 
 	size_t start_quote_index = 0;
@@ -64,7 +66,8 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 
 		len = strlen(line);
 		/* Reallocation */
-		if (len + index + 2 > total_allocations)
+		/* possible interege ovverflowd */
+		if (len + index + 2 > INT64_MAX || len + index + 2 > total_allocations)
 		{
 			buffer_increment = STARTING_ALLOCATION;
 			do 
