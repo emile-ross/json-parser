@@ -174,6 +174,13 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 				key_failure = False;
 				current_entry = key_match(&key_failure, key_value, num_entries, json_entry);
 
+				if ((!key_failure) && current_entry >= num_entries)
+				{
+					fprintf(stderr, "key_match() returned an invalid index\n");
+					sfree(node);
+					exit(EXIT_FAILURE);
+				}
+
 				if (!key_failure)
 				{
 					json_entry[current_entry].key_value = key_value;
@@ -239,7 +246,6 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 				}
 				else if (json_entry[current_entry].type.data_type == FLOAT && json_entry[current_entry].type.content_type == VALUE)
 				{
-					/* currently unsupported */
 					json_entry[current_entry].content->type = VALUE;
 					floating_point_parsing(line, &i, &json_entry[current_entry].content->value.data.ffloat);
 					state = EXPECT_KEY;
@@ -261,7 +267,7 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 				
 					/* increment index depending on the value
 					 * increment by 3 if it's "true" and 4 if it's isn't */
-					i += strncmp(line + i, "true", 4) == 0 ? 3 : 4;
+					i += str_n_compare(line + i, "true", 4) == 0 ? 3 : 4;
 				
 					state = EXPECT_KEY;
 					num_lookups++;

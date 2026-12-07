@@ -8,6 +8,7 @@ int main(int argc, char *argv[])
 	 * later be implemented as a function without user input
 	 * for now this simply assumes the user has all power */
 
+	/* for debugging purposes */
 	const char *file_path = argv[1];	/* will segfault if missing args */
 	int i = 0;
 	int j = 0;
@@ -90,11 +91,8 @@ int main(int argc, char *argv[])
 	nodes->next_node = NULL;
 
 
-
 	json_parse(nodes, file_path, NUM_ITEMS, entries);
 	
-	printf("main.c (debug): \n");
-
 	if (argc < 2)
 	{
 		fprintf(stderr, "Missing arguments in command\n");
