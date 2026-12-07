@@ -6,11 +6,25 @@ char *str_content_alloc(struct memory_layout_node *node, char *line, size_t *sta
 	char *str = NULL;
 	size_t j = *(starting_index);
 	size_t str_size = 0;
+	size_t backslash_count = 0;
 
 	while (line[j] != '\0')
 	{
-		if (line[j] == '"' && line[j - 1] != '\\')
-			break;
+		if (line[j] == '"')
+		{
+			if ((backslash_count % 2) == 0)
+				break;
+		}
+
+		if (line[j] == '\\')
+		{
+			backslash_count++;
+		}
+		else
+		{
+			backslash_count = 0;
+		}
+
 		j++;
 	}
 
