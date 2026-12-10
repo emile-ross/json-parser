@@ -220,6 +220,13 @@ void json_parse(struct memory_layout_node *node, const char *file_path, uint32_t
 
 					/* get the value in the line & store it inside of content string */
 					content = str_content_alloc(node, line, &start_quote_index, &str_size);
+					tmp = content;
+					content = escape_backslashes(node, content);
+					if (content != tmp)
+					{
+						printf("tmp: %s\n", (char*)tmp);
+						free(tmp);
+					}
 
 					json_entry[current_entry].content->type = VALUE;
 					json_entry[current_entry].content->value.data.string = content;
