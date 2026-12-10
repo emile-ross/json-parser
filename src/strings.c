@@ -76,6 +76,7 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 
 	for (;raw_i < raw_length; raw_i++)
 	{
+		printf("c: %c %u %u\n", str[raw_i], raw_i, ret_i);
 		/* useless ? */
 		if (str[raw_i] == '\0')
 		{
@@ -90,8 +91,6 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 			if (str[raw_i] == '\\')
 			{
 				escape_characters++;
-				ret_i++;
-				continue;
 			}
 			else if (str[raw_i] == '\"')
 			{
@@ -104,7 +103,11 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 			else
 			{
 				printf("Unknown escape sequence\n");
+				ret_i++;
+				continue;
 			}
+			printf("index is %u\n", raw_i);
+
 		}
 	}
 
