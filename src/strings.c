@@ -55,7 +55,6 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 {
 	/* NOTE: add length via integer pointer parameter ? maybe */
 
-
 	size_t raw_length = 0;
 	uint64_t raw_i = 0;	/* iterator for the raw string (input with backslashes) */
 	uint64_t ret_i = 0;	/* iterator for the returned string */
@@ -73,7 +72,6 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 
 	raw_length = strlen(str);
 
-
 	for (;raw_i < raw_length; raw_i++)
 	{
 		printf("c: %c %u %u\n", str[raw_i], raw_i, ret_i);
@@ -88,17 +86,11 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 
 		if (escape_characters % 2 != 0)
 		{
-			if (str[raw_i] == '\\')
+			escape_characters++;
+			if (str[raw_i] == '\\' ||
+					(str[raw_i] == '\"') ||
+					(str[raw_i] == '\''))
 			{
-				escape_characters++;
-			}
-			else if (str[raw_i] == '\"')
-			{
-				escape_characters++;
-			}
-			else if (str[raw_i] == '\'')
-			{
-				escape_characters++;
 			}
 			else
 			{
@@ -124,9 +116,14 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 		}
 		else
 		{
+			if (ret_str)
+				ret_str[ret_i] = str[raw_i];
 			ret_i++;
 		}
 	}
+
+	if (ret_str)
+		ret_str[ret_i] = '\0';
 
 	if (escape_characters % 2 != 0)
 	{
