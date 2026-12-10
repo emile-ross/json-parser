@@ -62,6 +62,7 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 	uint64_t escape_characters = 0;
 
 	char *ret_str = NULL;
+	char temp = '\0';
 
 	if (!str)
 	{
@@ -74,7 +75,7 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 
 	for (;raw_i < raw_length; raw_i++)
 	{
-		printf("c: %c %u %u\n", str[raw_i], raw_i, ret_i);
+		printf("c: %c %lu %lu\n", str[raw_i], raw_i, ret_i);
 		/* useless ? */
 		if (str[raw_i] == '\0')
 		{
@@ -86,26 +87,28 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 
 		if (escape_characters % 2 != 0)
 		{
+			Bool write = True;
 			escape_characters++;
 			if (str[raw_i] == '\\' ||
 					(str[raw_i] == '\"') ||
 					(str[raw_i] == '\''))
 			{
+				temp = str[raw_i];
 			}
 			else if (str[raw_i] == 'n' || str[raw_i] == 'r')
 			{
-				write = False;
+				temp = '\n';
 			}
 
 			if (!ret_str)
 			{
-				ret_str = malloc(raw_length + 1);
+				ret_str = smalloc(node, raw_length + 1);
 				memcpy(ret_str, str, ret_i);	/* copy string contents to buffer */
 				printf("old: %s\nnew: %s\n", str, ret_str);
 			}
 
 			if (write) {
-				ret_str[ret_i] = str[raw_i];
+				ret_str[ret_i] = temp;
 				ret_i++;
 			} else {
 				printf("Unknown escape sequence \'\\%c\'\n", str[raw_i]);

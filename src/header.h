@@ -47,6 +47,7 @@
 
 /* src/buffers.c */
 	char *str_content_alloc(struct memory_layout_node *node, char *line, size_t *starting_index, size_t *size);
+	char *escape_backslashes(struct memory_layout_node *node, char *str);
 
 /* src/arrays.c */
 	size_t json_array_parser(struct memory_layout_node *node, json_content *content, char *line, size_t c_pos);
