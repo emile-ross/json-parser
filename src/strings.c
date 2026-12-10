@@ -108,6 +108,16 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 			}
 			printf("index is %u\n", raw_i);
 
+			ret_str[ret_i] = str[raw_i];
+		}
+		else if (str[raw_i] == '\\')
+		{
+			escape_characters++;
+			ret_i++;
+		}
+		else
+		{
+			ret_i++;
 		}
 	}
 
