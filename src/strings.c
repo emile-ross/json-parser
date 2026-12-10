@@ -102,18 +102,25 @@ char *escape_backslashes(struct memory_layout_node *node, char *str)
 			}
 			else
 			{
-				printf("Unknown escape sequence\n");
+				printf("Unknown escape sequence \'\\%c\'\n", str[raw_i]);
 				ret_i++;
 				continue;
 			}
 			printf("index is %u\n", raw_i);
 
+			if (!ret_str)
+			{
+				ret_str = malloc(raw_length + 1);
+				memcpy(ret_str, str, ret_i);	/* copy string contents to buffer */
+				printf("old: %s\nnew: %s\n", str, ret_str);
+			}
+
 			ret_str[ret_i] = str[raw_i];
+			ret_i++;
 		}
 		else if (str[raw_i] == '\\')
 		{
 			escape_characters++;
-			ret_i++;
 		}
 		else
 		{
